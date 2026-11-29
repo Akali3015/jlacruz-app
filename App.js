@@ -1,20 +1,26 @@
+import React, { useState } from 'react';
+import { View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { Provider } from 'react-redux';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { store } from './src/store/store';
+import AppNavigator from './src/navigation/AppNavigator';
+import SplashOverlay from './src/components/SplashOverlay';
 
 export default function App() {
+  const [mostrarSplash, setMostrarSplash] = useState(true);
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <Provider store={store}>
+      <SafeAreaProvider>
+        <View style={{ flex: 1 }}>
+          <StatusBar style="light" backgroundColor="#082C66" />
+          <AppNavigator />
+          {mostrarSplash ? (
+            <SplashOverlay onFinish={() => setMostrarSplash(false)} />
+          ) : null}
+        </View>
+      </SafeAreaProvider>
+    </Provider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
